@@ -4151,7 +4151,10 @@ function openDeepLink(){
     return;
   }
   if (want === 'reporting' || want.startsWith('reporting/')) {
-    REPORT_SUB = want.split('/')[1] || '';
+    // YBH-REPORT-LINK (Jhen 07/12/2026): #reporting/warragul or #reporting/officer opens that clinic's dashboard.
+    const rparts = want.split('/').slice(1);
+    if (rparts[0] === 'warragul' || rparts[0] === 'officer') { REPORT_LOC = rparts.shift(); try { sessionStorage.setItem('ybh-report-loc', REPORT_LOC); } catch (e) {} }
+    REPORT_SUB = rparts[0] || '';
     if (TABLIST.some(t => t.key === 'reporting')) selectTab('reporting', false);
     return;
   }
